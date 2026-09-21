@@ -6,13 +6,14 @@ function fmt(n, pricingStatus) {
 
 // 선택 가능한 본인부담률 (기본 30%)
 const COPAY_RATES = [0.3, 0.4, 0.5]
+const DOSE_OPTIONS = [1, 2, 3]
 
-function PrescriptionCost({ insurancePrice, rate, pricingStatus }) {
+function PrescriptionCost({ insurancePrice, rate, pricingStatus, doseCount }) {
   const days = [30, 90, 120, 365]
   return (
     <div style={{ display: 'flex', gap: 5 }}>
       {days.map(d => {
-        const total = insurancePrice * d
+        const total = insurancePrice * d * doseCount
         const copay = Math.round(total * rate)
         return (
           <div key={d} style={{
@@ -83,6 +84,7 @@ function MiniPriceBar({ value, max, color }) {
 }
 
 export default function PriceSection({ drug, copayRate, setCopayRate, compareItems = [], onToggleCompare }) {
+  const [doseCount, setDoseCount] = useState(1)
   const maxPrice = Math.max(...drug.prices.map(p => p.insurancePrice), 1)
   const copayPct = Math.round(copayRate * 100)
   return (
@@ -111,8 +113,32 @@ export default function PriceSection({ drug, copayRate, setCopayRate, compareIte
           padding: '2px 8px',
           background: '#f1f5f9',
           borderRadius: 10,
-        }}>1정(캡슐) 기준</span>
+        }}>{doseCount}정/일 기준</span>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>복용량</span>
+          <div style={{ display: 'flex', border: '1px solid var(--border)', borderRadius: 8, overflow: 'hidden' }}>
+            {DOSE_OPTIONS.map(dose => {
+              const active = dose === doseCount
+              return (
+                <button
+                  key={dose}
+                  onClick={() => setDoseCount(dose)}
+                  aria-pressed={active}
+                  style={{
+                    padding: '4px 10px',
+                    border: 'none',
+                    borderLeft: dose === DOSE_OPTIONS[0] ? 'none' : '1px solid var(--border)',
+                    background: active ? drug.color : 'var(--surface)',
+                    color: active ? '#fff' : 'var(--text-secondary)',
+                    fontWeight: active ? 700 : 500,
+                    fontSize: 12,
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >{dose}정</button>
+              )
+            })}
+          </div>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>본인부담률</span>
           <div style={{ display: 'flex', border: '1px solid var(--border)', borderRadius: 8, overflow: 'hidden' }}>
             {COPAY_RATES.map(r => {
@@ -147,14 +173,14 @@ export default function PriceSection({ drug, copayRate, setCopayRate, compareIte
               <Th style={{ width: 48 }}>선택</Th>
               <Th>규격</Th>
               <Th>보험급여가</Th>
-              <Th>환자 본인부담</Th>
+              <Th>1일 본인부담</Th>
               <Th>급여율</Th>
               <Th style={{ minWidth: 260 }}>처방기간별 비용</Th>
             </tr>
           </thead>
           <tbody>
             {drug.prices.map((p, i) => {
-              const copay = Math.round(p.insurancePrice * copayRate)
+              const copay = Math.round(p.insurancePrice * doseCount * copayRate)
               return (
                 <tr key={i} style={{
                   borderBottom: '1px solid var(--border)',
@@ -213,7 +239,7 @@ export default function PriceSection({ drug, copayRate, setCopayRate, compareIte
                     }}>{p.pricingStatus === '비급여' ? '비급여' : `${100 - copayPct}%`}</span>
                   </Td>
                   <Td style={{ minWidth: 260 }}>
-                    <PrescriptionCost insurancePrice={p.insurancePrice} rate={copayRate} pricingStatus={p.pricingStatus} />
+                    <PrescriptionCost insurancePrice={p.insurancePrice} rate={copayRate} pricingStatus={p.pricingStatus} doseCount={doseCount} />
                   </Td>
                 </tr>
               )
@@ -233,7 +259,7 @@ export default function PriceSection({ drug, copayRate, setCopayRate, compareIte
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span style={{ fontSize: 13 }}>ℹ️</span>
           <span style={{ fontSize: 12, color: '#92400e' }}>
-            처방기간별 비용은 1일 1정 기준 참고값입니다. 환자 본인부담금은 선택한 본인부담률(현재 <strong>{copayPct}%</strong>) 기준이며, 기본값은 일반 외래 의원급 30%입니다. 의료기관 종별(병원 40%·종합병원 50% 등)·질환에 따라 달라지므로 상단에서 30/40/50%로 전환해 확인하세요.
+            처방기간별 비용은 <strong>1일 {doseCount}정</strong> 기준 참고값입니다. 환자 본인부담금은 선택한 본인부담률(현재 <strong>{copayPct}%</strong>) 기준이며, 기본값은 일반 외래 의원급 30%입니다. 의료기관 종별(병원 40%·종합병원 50% 등)·질환에 따라 달라질 수 있습니다.
           </span>
         </div>
       </div>
