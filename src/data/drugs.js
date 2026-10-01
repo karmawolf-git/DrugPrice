@@ -481,7 +481,7 @@ export const drugs = [
       { name: '로수젯정 10/5mg',  manufacturer: '한미약품(주)', ingredient: '로수바스타틴/에제티미브',   insurancePrice: 779,  class: '에제티미브+스타틴' },
       { name: '로수젯정 10/10mg', manufacturer: '한미약품(주)', ingredient: '로수바스타틴/에제티미브',   insurancePrice: 1087, class: '에제티미브+스타틴' },
       { name: '로수젯정 10/20mg', manufacturer: '한미약품(주)', ingredient: '로수바스타틴/에제티미브',   insurancePrice: 1093, class: '에제티미브+스타틴' },
-      { name: '리바로젯정 1/10mg', manufacturer: '제이더블유중외제약(주)', ingredient: '피타바스타틴/에제티미브', insurancePrice: 1093, class: '에제티미브+스타틴' },
+      { name: '리바로젯정 1/10mg', manufacturer: '제이더블유중외제약(주)', ingredient: '피타바스타틴/에제티미브', insurancePrice: 1042, class: '에제티미브+스타틴' },
       { name: '리바로젯정 2/10mg', manufacturer: '제이더블유중외제약(주)', ingredient: '피타바스타틴/에제티미브', insurancePrice: 1223, class: '에제티미브+스타틴' },
       { name: '리바로젯정 4/10mg', manufacturer: '제이더블유중외제약(주)', ingredient: '피타바스타틴/에제티미브', insurancePrice: 1485, class: '에제티미브+스타틴' },
     ],
